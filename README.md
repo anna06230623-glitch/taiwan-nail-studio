@@ -15,7 +15,7 @@
 
 ## 示範帳號
 
-- 管理員：`admin@nailgarden.tw` / `admin1234`
+- 管理員：使用店長 Gmail 登入（密碼由店長保管）
 - 顧客：`demo@nailgarden.tw` / `demo1234`
 
 ## GitHub Pages 部署

@@ -2,6 +2,7 @@
   const DATA = window.NAIL_DATA;
   const CONFIG = window.SITE_CONFIG || {};
   const STORE_KEY = "nail-garden-state-v1";
+  const ADMIN_EMAIL = "f231427315anna06230623@gmail.com";
   const $ = (s, r=document) => r.querySelector(s);
   const $$ = (s, r=document) => [...r.querySelectorAll(s)];
   const money = n => `NT$${Math.round(Number(n)||0).toLocaleString("zh-TW")}`;
@@ -14,7 +15,7 @@
 
   function seedState() {
     const users = [
-      {id:"u-admin",name:"店長",email:"admin@nailgarden.tw",password:"admin1234",role:"admin",status:"active",joined:"2025-01-05",favoriteStyle:"法式優雅",favoriteColor:"裸粉",visits:48,spend:68400},
+      {id:"u-admin",name:"店長",email:ADMIN_EMAIL,password:"admin1234",role:"admin",status:"active",joined:"2025-01-05",favoriteStyle:"法式優雅",favoriteColor:"裸粉",visits:48,spend:68400},
       {id:"u-demo",name:"示範顧客",email:"demo@nailgarden.tw",password:"demo1234",role:"customer",status:"active",joined:"2025-03-12",favoriteStyle:"甜美少女",favoriteColor:"粉色",visits:8,spend:10640},
       {id:"u-mei",name:"小美",email:"mei@example.com",password:"demo1234",role:"customer",status:"active",joined:"2025-06-20",favoriteStyle:"新娘婚禮",favoriteColor:"白色",visits:5,spend:12800},
       {id:"u-ling",name:"小玲",email:"ling@example.com",password:"demo1234",role:"customer",status:"active",joined:"2025-09-02",favoriteStyle:"簡約日常",favoriteColor:"裸粉",visits:12,spend:13920},
@@ -33,7 +34,7 @@
     ];
     return {designs:DATA.designs.map(d=>({...d,active:true})),users,bookings,orders,cart:[],savedBookings:[],session:null,promo:"",audit:[{id:uid("log"),at:new Date().toISOString(),actor:"系統",action:"初始化示範資料"}]};
   }
-  function loadState(){try{const raw=localStorage.getItem(STORE_KEY);if(raw){const s=JSON.parse(raw);if(s.designs&&s.users)return s;}}catch(e){}return seedState();}
+  function loadState(){try{const raw=localStorage.getItem(STORE_KEY);if(raw){const s=JSON.parse(raw);if(s.designs&&s.users){let admin=s.users.find(u=>u.email?.toLowerCase()===ADMIN_EMAIL);if(!admin){admin=s.users.find(u=>u.id==="u-admin")||s.users.find(u=>u.role==="admin");if(admin)admin.email=ADMIN_EMAIL;}if(admin){admin.role="admin";admin.status="active";if(!admin.password)admin.password="admin1234";}else{s.users.unshift({id:"u-admin",name:"店長",email:ADMIN_EMAIL,password:"admin1234",role:"admin",status:"active",joined:today(),favoriteStyle:"法式優雅",favoriteColor:"裸粉",visits:0,spend:0});}return s;}}}catch(e){}return seedState();}
   let state = loadState();
   const save = () => localStorage.setItem(STORE_KEY, JSON.stringify(state));
   const currentUser = () => state.users.find(u=>u.id===state.session) || null;
@@ -166,7 +167,7 @@
     const u=currentUser();$("#sessionLabel").textContent=u?`${u.name}（${u.role==="admin"?"管理員":"顧客"}）`:"訪客";$("#authButton").textContent=u?"登出":"登入";
   }
   function openAuth(mode="login"){
-    $("#authContent").innerHTML=mode==="login"?`<h2>會員登入</h2><form id="authForm" class="stack-form"><label>Email<input name="email" type="email" required placeholder="admin@nailgarden.tw"></label><label>密碼<input name="password" type="password" required placeholder="admin1234"></label><button class="btn btn-primary btn-large full">登入</button></form><p class="muted">管理員：admin@nailgarden.tw／admin1234<br>顧客：demo@nailgarden.tw／demo1234</p><button class="text-button" id="switchRegister">還沒有帳號？註冊</button>`
+    $("#authContent").innerHTML=mode==="login"?`<h2>會員登入</h2><form id="authForm" class="stack-form"><label>Email<input name="email" type="email" required placeholder="輸入 Email"></label><label>密碼<input name="password" type="password" required placeholder="輸入密碼"></label><button class="btn btn-primary btn-large full">登入</button></form><p class="muted">管理員：使用店長 Gmail 登入<br>顧客：demo@nailgarden.tw／demo1234</p><button class="text-button" id="switchRegister">還沒有帳號？註冊</button>`
     :`<h2>註冊會員</h2><form id="authForm" class="stack-form"><label>姓名<input name="name" required></label><label>Email<input name="email" type="email" required></label><label>密碼<input name="password" type="password" required minlength="6"></label><label>喜歡風格<select name="favoriteStyle">${DATA.styles.map(s=>`<option>${s}</option>`).join("")}</select></label><button class="btn btn-primary btn-large full">註冊並登入</button></form><button class="text-button" id="switchLogin">已有帳號？登入</button>`;
     $("#authModal").hidden=false;
     const swR=$("#switchRegister"),swL=$("#switchLogin");if(swR)swR.onclick=()=>openAuth("register");if(swL)swL.onclick=()=>openAuth("login");
@@ -188,7 +189,7 @@
   }
   function renderAdmin(){
     const gate=$("#adminGate"),content=$("#adminContent");
-    if(!isAdmin()){content.hidden=true;gate.hidden=false;gate.innerHTML=`<h2>請以管理員身分登入</h2><p>後台可管理用戶、款式、預約、訂單與操作紀錄。</p><button class="btn btn-primary" id="adminLoginBtn">管理員登入</button><p class="muted">示範帳號：admin@nailgarden.tw／admin1234</p>`;$("#adminLoginBtn").onclick=()=>openAuth("login");return;}
+    if(!isAdmin()){content.hidden=true;gate.hidden=false;gate.innerHTML=`<h2>請以管理員身分登入</h2><p>後台可管理用戶、款式、預約、訂單與操作紀錄。</p><button class="btn btn-primary" id="adminLoginBtn">管理員登入</button><p class="muted">請使用店長 Gmail 登入後台</p>`;$("#adminLoginBtn").onclick=()=>openAuth("login");return;}
     gate.hidden=true;content.hidden=false;
     const f=adminFiltered();const revenue=f.bookings.filter(b=>b.status!=="已取消").reduce((s,b)=>s+b.total,0)+f.orders.reduce((s,o)=>s+o.total,0);
     $("#adminKpis").innerHTML=[[f.users.length,"用戶"],[f.designs.filter(d=>d.active).length,"上架款式"],[f.bookings.length,"預約"],[f.orders.length,"套組訂單"],[money(revenue),"預估營收"]].map(x=>`<div class="kpi"><strong>${x[0]}</strong><span>${x[1]}</span></div>`).join("");
