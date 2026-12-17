@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>指尖花園｜美甲設計・線上預約・新娘美甲與手足保養</title>
+  <meta name="description" content="美甲網路行銷網站：22款真實照片美甲設計、儀表板交叉分析、線上預約規劃與分享、套組購物車、會員登入與後台管理。">
+  <meta name="keywords" content="美甲,光療,凝膠美甲,法式美甲,新娘美甲,貓眼美甲,手足保養,美甲預約">
+  <meta property="og:title" content="指尖花園｜讓指尖成為你的風格名片">
+  <meta property="og:description" content="美甲款式儀表板、線上預約分享、新娘與派對設計、後台管理。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://images.pexels.com/photos/3997389/pexels-photo-3997389.jpeg?auto=compress&cs=tinysrgb&w=1200&h=800&fit=crop">
+  <link rel="preconnect" href="https://images.pexels.com">
+  <link rel="preconnect" href="https://upload.wikimedia.org">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"NailSalon","name":"指尖花園","description":"美甲設計、線上預約與手足保養","currenciesAccepted":"TWD","areaServed":"TW","openingHours":"Mo-Su 10:00-21:00"}</script>
+</head>
+<body>
+  <div class="announcement">新客體驗套組 NT$1,680｜輸入 NAIL10 享 9 折｜線上預約可分享給朋友一起確認款式</div>
+  <header class="site-header">
+    <button class="brand" data-view="home" aria-label="回到首頁"><span class="brand-mark">指</span><span><strong>指尖花園</strong><small>NAIL GARDEN TAIWAN</small></span></button>
+    <nav class="main-nav" aria-label="主要導覽">
+      <button data-view="home">首頁</button>
+      <button data-view="designs">款式儀表板</button>
+      <button data-view="booking">預約規劃</button>
+      <button data-view="cart">套組購物車 <span id="cartBadge" class="badge">0</span></button>
+      <button data-view="admin">後台管理</button>
+    </nav>
+    <div class="header-actions"><span id="sessionLabel" class="session-label">訪客</span><button id="authButton" class="btn btn-outline">登入</button></div>
+  </header>
+
+  <main>
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">NAIL ART MARKETING STUDIO</p>
+          <h1>讓指尖成為<br>你的風格名片。</h1>
+          <p class="hero-lead">從裸粉法式、玫瑰奶茶、貓眼光澤到新娘珍珠甲。依風格、顏色、場合、季節、價格與施作時間交叉分析，快速找到最適合你的美甲款式並線上預約。</p>
+          <div class="hero-actions"><button class="btn btn-primary btn-large" data-view="designs">挑選美甲款式</button><button class="btn btn-ghost btn-large" data-view="booking">線上預約規劃</button></div>
+          <div class="hero-stats">
+            <div><strong>22</strong><span>精選款式</span></div><div><strong>4</strong><span>專業美甲師</span></div><div><strong>4.8</strong><span>平均評分</span></div><div><strong>10–21</strong><span>每日營業</span></div>
+          </div>
+        </div>
+        <div class="hero-gallery" aria-label="美甲真實照片">
+          <img class="hero-main" src="https://images.pexels.com/photos/3997389/pexels-photo-3997389.jpeg?auto=compress&cs=tinysrgb&w=1200&h=800&fit=crop" alt="美甲設計真實照片">
+          <img src="https://images.pexels.com/photos/7446915/pexels-photo-7446915.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="美甲師施作真實照片">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Complex_nail_art.jpg/1280px-Complex_nail_art.jpg" alt="立體美甲藝術真實照片">
+          <div class="hero-card"><strong>本週主打</strong><span>新客體驗套組 NT$1,680</span><button data-package="first-visit">加入購物車</button></div>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="section-heading"><div><p class="eyebrow">SHOP BY OCCASION</p><h2>依場合快速選款</h2></div><p>上班、約會、婚禮、派對、旅行與拍照，每個重要時刻都有適合的指尖風格。</p></div>
+        <div id="occasionGrid" class="occasion-grid"></div>
+      </section>
+
+      <section class="section alt-section">
+        <div class="section-heading"><div><p class="eyebrow">CURATED PACKAGES</p><h2>人氣美甲套組</h2></div><button class="text-button" data-view="booking">客製預約內容 →</button></div>
+        <div id="packageGrid" class="bundle-grid"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading"><div><p class="eyebrow">BEST SELLERS</p><h2>本月熱門款式</h2></div><button class="text-button" data-view="designs">查看完整儀表板 →</button></div>
+        <div id="featuredGrid" class="product-grid compact"></div>
+      </section>
+
+      <section class="campaign-grid section">
+        <article class="campaign-card dark"><p class="eyebrow">BRIDAL</p><h3>新娘美甲專案</h3><p>依婚紗色調、戒指款式與拍照需求設計，讓戒指特寫更精緻。</p><button class="btn btn-light" data-occasion="婚禮">看婚禮款式</button></article>
+        <article class="campaign-card gold"><p class="eyebrow">FIRST VISIT</p><h3>新客體驗優惠</h3><p>保養＋凝膠一次完成，先體驗服務與甲型設計，再決定長期保養。</p><button class="btn btn-dark" data-package="first-visit">加入體驗套組</button></article>
+        <article class="campaign-card green"><p class="eyebrow">NAIL CARE</p><h3>健康養甲計畫</h3><p>薄軟、易斷裂或受損指甲，先修護再造型，美麗與健康一起兼顧。</p><button class="btn btn-light" data-style="保養修護">看保養課程</button></article>
+      </section>
+
+      <section class="section story-section">
+        <img src="https://images.pexels.com/photos/7446914/pexels-photo-7446914.jpeg?auto=compress&cs=tinysrgb&w=1200&h=800&fit=crop" alt="美甲沙龍真實照片">
+        <div><p class="eyebrow">OUR PROMISE</p><h2>衛生、透明、依膚色與甲型客製</h2>
+          <ul class="check-list"><li>款式價格、施作時間、設計師與評分透明呈現</li><li>預約規劃可在線上顯示並分享給朋友確認</li><li>後台可管理用戶、款式、設計師、預約與訂單</li><li>正式上線可串接行事曆、付款、LINE 通知與會員系統</li></ul>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading"><div><p class="eyebrow">REVIEWS</p><h2>顧客怎麼說</h2></div></div>
+        <div class="review-grid">
+          <blockquote>「用儀表板依場合和預算篩選，很快找到適合上班又不無聊的裸粉法式。」<footer>— 上班族顧客</footer></blockquote>
+          <blockquote>「新娘甲和婚紗一起討論，拍照時戒指特寫真的很美，朋友都問在哪做。」<footer>— 新娘顧客</footer></blockquote>
+          <blockquote>「預約分享連結很方便，傳給朋友就能一起確認款式和時間。」<footer>— 學生顧客</footer></blockquote>
+        </div>
+      </section>
+
+      <section class="section faq-section">
+        <div class="section-heading"><div><p class="eyebrow">FAQ</p><h2>常見問題</h2></div></div>
+        <details><summary>凝膠美甲可以維持多久？</summary><p>一般約 3–4 週，依指甲生長速度、生活習慣與保養方式而異。建議定期回店卸除或填補，不要自行剝除。</p></details>
+        <details><summary>預約規劃可以分享給朋友嗎？</summary><p>可以。完成預約規劃後會產生專屬連結，開啟後直接在網頁顯示款式、設計師、日期、時間與金額。</p></details>
+        <details><summary>目前網站可以真的付款與保留時段嗎？</summary><p>目前是 GitHub Pages 靜態示範版，預約會保存在瀏覽器中。正式營運需串接後端資料庫、行事曆、付款與通知系統。</p></details>
+      </section>
+
+      <section class="newsletter"><div><h2>加入指尖花園會員</h2><p>收到季節新款、新客優惠與生日美甲禮。</p></div><form id="newsletterForm"><input type="email" required placeholder="輸入 Email" aria-label="Email"><button class="btn btn-primary">訂閱</button></form></section>
+    </section>
+
+    <section id="view-designs" class="view">
+      <div class="page-hero"><p class="eyebrow">NAIL DESIGN DASHBOARD</p><h1>美甲款式交叉分析儀表板</h1><p>同時依風格、顏色、場合、季節、價格與施作時間篩選，圖表、款式卡與資料表即時同步。</p></div>
+      <div class="dashboard-layout">
+        <aside class="filter-panel">
+          <div class="panel-title"><h2>交叉篩選</h2><button id="resetFilters" class="text-button">清除</button></div>
+          <label>關鍵字<input id="filterSearch" type="search" placeholder="法式、貓眼、新娘…"></label>
+          <label>風格<select id="filterStyle"></select></label>
+          <label>顏色<select id="filterColor"></select></label>
+          <label>場合<select id="filterOccasion"></select></label>
+          <label>季節<select id="filterSeason"></select></label>
+          <label>價格區間<select id="filterPrice"><option value="all">全部價格</option><option value="0-1000">NT$1,000 以下</option><option value="1001-1500">NT$1,001–1,500</option><option value="1501-2000">NT$1,501–2,000</option><option value="2001-99999">NT$2,001 以上</option></select></label>
+          <label>施作時間<select id="filterDuration"><option value="all">全部時間</option><option value="75">75 分鐘以內</option><option value="90">90 分鐘以內</option><option value="120">120 分鐘以內</option><option value="121">120 分鐘以上</option></select></label>
+          <label>排序<select id="filterSort"><option value="bookings">預約量最高</option><option value="rating">評分最高</option><option value="priceAsc">價格低到高</option><option value="priceDesc">價格高到低</option><option value="duration">時間最短</option></select></label>
+          <div class="filter-tip">小技巧：同時選擇「新娘婚禮＋白色＋婚禮」，就能快速找到婚禮拍照款。</div>
+        </aside>
+        <div class="dashboard-main">
+          <div id="designKpis" class="kpi-grid"></div>
+          <div class="chart-grid">
+            <article class="chart-card"><h3>各風格款式數</h3><div id="styleChart"></div></article>
+            <article class="chart-card"><h3>顏色占比</h3><div id="colorChart" class="donut-wrap"></div></article>
+            <article class="chart-card wide"><h3>風格 × 場合熱力表</h3><div id="occasionHeatmap" class="heatmap-wrap"></div></article>
+            <article class="chart-card wide"><h3>價格 × 評分（圓圈大小代表預約量）</h3><div id="priceScatter"></div></article>
+          </div>
+          <div class="result-heading"><h2 id="resultTitle">全部款式</h2><span id="resultCount"></span></div>
+          <div id="designGrid" class="product-grid"></div>
+          <div class="table-card"><h3>款式資料表</h3><div class="table-scroll"><table><thead><tr><th>款式</th><th>風格</th><th>顏色</th><th>季節</th><th>價格</th><th>時間</th><th>評分</th><th>預約量</th><th>設計師</th></tr></thead><tbody id="designTable"></tbody></table></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-booking" class="view">
+      <div class="page-hero"><p class="eyebrow">BOOKING PLANNER</p><h1>線上預約規劃與分享</h1><p>選擇款式、設計師、日期、時間與加購服務，系統會計算總價、施作時間與訂金，並產生可分享的線上預約頁。</p></div>
+      <div class="gift-layout">
+        <form id="bookingForm" class="form-card">
+          <h2>預約內容</h2>
+          <div class="form-grid">
+            <label>姓名<input name="name" required placeholder="王小美"></label>
+            <label>電話<input name="phone" required placeholder="0912-345-678"></label>
+            <label>Email<input name="email" type="email" required placeholder="name@example.com"></label>
+            <label>美甲款式<select name="designId" id="bookingDesign"></select></label>
+            <label>設計師<select name="designerId" id="bookingDesigner"></select></label>
+            <label>預約日期<input name="date" type="date" required></label>
+            <label>預約時間<select name="time"><option>10:00</option><option>11:30</option><option>13:00</option><option>14:30</option><option>16:00</option><option>17:30</option><option>19:00</option></select></label>
+            <label>人數<select name="people"><option value="1">1 人</option><option value="2">2 人</option><option value="3">3 人</option><option value="4">4 人</option></select></label>
+          </div>
+          <div><strong>加購服務</strong><div id="addonList" class="check-list"></div></div>
+          <label>備註<textarea name="note" rows="3" placeholder="想要的顏色、甲型、卸甲需求、婚禮日期…"></textarea></label>
+          <button class="btn btn-primary btn-large full">產生預約規劃</button>
+        </form>
+        <div id="bookingResult" class="gift-result"></div>
+      </div>
+      <section class="section"><div class="section-heading"><div><p class="eyebrow">SAVED BOOKINGS</p><h2>已儲存的預約規劃</h2></div></div><div id="savedBookings" class="saved-grid"></div></section>
+    </section>
+
+    <section id="view-cart" class="view">
+      <div class="page-hero"><p class="eyebrow">PACKAGE CART</p><h1>套組購物車與訂購洽詢</h1><p>購買美甲套組、禮券或保養課程；示範版會把訂單保存在本機並顯示在後台。</p></div>
+      <div class="cart-layout">
+        <div class="form-card"><h2>購物車內容</h2><div id="cartItems"></div><div class="promo-row"><input id="promoInput" placeholder="優惠碼：NAIL10 或 FIRST200"><button id="applyPromo" class="btn btn-outline">套用</button></div><div id="cartSummary" class="cart-summary"></div></div>
+        <form id="checkoutForm" class="form-card"><h2>訂購資訊</h2>
+          <div class="form-grid"><label>姓名<input name="name" required placeholder="王小美"></label><label>Email<input name="email" type="email" required placeholder="name@example.com"></label><label>電話<input name="phone" required placeholder="0912-345-678"></label><label>使用方式<select name="delivery"><option>到店使用</option><option>電子禮券</option><option>送禮給朋友</option><option>企業團購</option></select></label></div>
+          <label>備註<textarea name="note" rows="3" placeholder="希望預約日期、送禮對象…"></textarea></label>
+          <label>付款方式<select name="payment"><option>到店付款</option><option>銀行轉帳</option><option>信用卡（正式版串接）</option><option>LINE Pay（正式版串接）</option></select></label>
+          <button class="btn btn-primary btn-large full">送出訂購洽詢</button><p class="muted small">此為靜態示範網站，不會真的扣款。</p>
+        </form>
+      </div>
+      <div id="orderConfirmation"></div>
+    </section>
+
+    <section id="view-admin" class="view">
+      <div class="page-hero"><p class="eyebrow">ADMIN DASHBOARD</p><h1>後台管理儀表板</h1><p>交叉分析用戶、款式、設計師、預約與訂單，並管理用戶資料、款式狀態與預約進度。</p></div>
+      <div id="adminGate" class="empty-state"></div>
+      <div id="adminContent" hidden>
+        <div class="admin-toolbar"><div class="admin-tabs"><button data-admin-tab="overview" class="active">總覽分析</button><button data-admin-tab="users">用戶管理</button><button data-admin-tab="designs">款式管理</button><button data-admin-tab="bookings">預約管理</button><button data-admin-tab="orders">訂單管理</button><button data-admin-tab="audit">操作紀錄</button></div><button id="exportCsv" class="btn btn-outline">匯出目前資料 CSV</button></div>
+        <div class="admin-filters form-card">
+          <label>搜尋<input id="adminSearch" placeholder="姓名、Email、款式、預約編號"></label>
+          <label>用戶角色<select id="adminRole"><option value="all">全部角色</option><option value="admin">管理員</option><option value="customer">顧客</option></select></label>
+          <label>用戶狀態<select id="adminUserStatus"><option value="all">全部狀態</option><option value="active">啟用</option><option value="disabled">停用</option></select></label>
+          <label>預約狀態<select id="adminBookingStatus"><option value="all">全部預約</option><option>待確認</option><option>已確認</option><option>已完成</option><option>已取消</option></select></label>
+          <label>款式風格<select id="adminStyle"></select></label>
+          <label>款式顏色<select id="adminColor"></select></label>
+        </div>
+        <div id="adminKpis" class="kpi-grid"></div><div id="adminPanel"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div><strong>指尖花園 NAIL GARDEN</strong><p>讓每一次伸手，都成為自信的展現。</p></div>
+    <div><h4>快速連結</h4><button data-view="designs">款式儀表板</button><button data-view="booking">預約規劃</button><button data-view="cart">套組購物車</button><button data-view="admin">後台管理</button></div>
+    <div><h4>示範帳號</h4><p>管理員：admin@nailgarden.tw／admin1234</p><p>顧客：demo@nailgarden.tw／demo1234</p></div>
+    <div><h4>圖片來源</h4><p>照片為 Pexels 與 Wikimedia Commons 真實照片，點開款式可查看來源。</p></div>
+  </footer>
+
+  <div id="designModal" class="modal" hidden><div class="modal-backdrop" data-close-modal></div><div class="modal-card" role="dialog" aria-modal="true"><button class="modal-close" data-close-modal>×</button><div id="designModalContent"></div></div></div>
+  <div id="authModal" class="modal" hidden><div class="modal-backdrop" data-close-auth></div><div class="modal-card small" role="dialog" aria-modal="true"><button class="modal-close" data-close-auth>×</button><div id="authContent"></div></div></div>
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="config.js"></script><script src="data.js"></script><script src="app.js"></script>
+</body>
+</html>
