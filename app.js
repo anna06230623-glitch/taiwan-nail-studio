@@ -34,7 +34,7 @@
     ];
     return {designs:DATA.designs.map(d=>({...d,active:true})),users,bookings,orders,cart:[],savedBookings:[],session:null,promo:"",audit:[{id:uid("log"),at:new Date().toISOString(),actor:"系統",action:"初始化示範資料"}]};
   }
-  function loadState(){try{const raw=localStorage.getItem(STORE_KEY);if(raw){const s=JSON.parse(raw);if(s.designs&&s.users){let admin=s.users.find(u=>u.email?.toLowerCase()===ADMIN_EMAIL);if(!admin){admin=s.users.find(u=>u.id==="u-admin")||s.users.find(u=>u.role==="admin");if(admin)admin.email=ADMIN_EMAIL;}if(admin){admin.role="admin";admin.status="active";if(!admin.password)admin.password="admin1234";}else{s.users.unshift({id:"u-admin",name:"店長",email:ADMIN_EMAIL,password:"admin1234",role:"admin",status:"active",joined:today(),favoriteStyle:"法式優雅",favoriteColor:"裸粉",visits:0,spend:0});}return s;}}}catch(e){}return seedState();}
+  function loadState(){try{const raw=localStorage.getItem(STORE_KEY);if(raw){const s=JSON.parse(raw);if(s.designs&&s.users){let admin=s.users.find(u=>u.email?.toLowerCase()===ADMIN_EMAIL);if(!admin){admin=s.users.find(u=>u.id==="u-admin")||s.users.find(u=>u.role==="admin");if(admin)admin.email=ADMIN_EMAIL;}if(admin){admin.role="admin";admin.status="active";if(!s.adminGmailMigrated){admin.password="admin1234";s.adminGmailMigrated=true;}}else{s.users.unshift({id:"u-admin",name:"店長",email:ADMIN_EMAIL,password:"admin1234",role:"admin",status:"active",joined:today(),favoriteStyle:"法式優雅",favoriteColor:"裸粉",visits:0,spend:0});s.adminGmailMigrated=true;}return s;}}}catch(e){}return seedState();}
   let state = loadState();
   const save = () => localStorage.setItem(STORE_KEY, JSON.stringify(state));
   const currentUser = () => state.users.find(u=>u.id===state.session) || null;
